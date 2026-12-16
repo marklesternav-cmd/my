@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f0e8">
+  <title>Mark Lester | Personal Website</title>
+</head>
+<body>
+  <div id="loader" aria-label="Loading website">
+    <div class="loader-inner">A personal space by Mark<div class="loader-line"></div></div>
+  </div>
+
+  <header class="top-header">
+    <h1>Welcome to My Webpage!</h1>
+    <p>A little introduction to who I am</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#hobbies">Hobbies &amp; Interest</a>
+    <a href="#reads">My Wattpad Reads</a>
+    <a href="#contact">Contact</a>
+    <button id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="fade-in">
+        <span class="eyebrow">Welcome to my personal website</span>
+        <h2>Hello, I'm<br><span>Mark Lester</span></h2>
+        <p class="hero-copy">A BSIT student who enjoys learning about technology, discovering new ideas, and developing skills one step at a time.</p>
+        <div class="typing-line"><span id="typedText"></span><span class="cursor"></span></div>
+        <div class="hero-actions">
+          <a class="button" href="#about">Discover More</a>
+          <a class="button secondary" href="#contact">Get in Touch</a>
+        </div>
+        <div class="clock-panel">
+          <div id="clock">--:--:--</div>
+          <div id="date">Loading date...</div>
+        </div>
+      </div>
+      <div class="portrait-wrap fade-in">
+        <div class="portrait-frame">
+          <img src="file:///C:/Users/Lenovo/Desktop/m/m/Messenger_creation_F1C90FFC-5314-4F65-899B-F7B1A2B8CAD1.jpeg" alt="Portrait of Mark Lester, the website owner." onerror="this.alt='Portrait image unavailable'; this.style.objectFit='contain'; this.style.padding='20px';">
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <span class="eyebrow">A little about me</span>
+      <div class="two-col">
+        <div>
+          <h3 class="section-title">Getting to know me.</h3>
+          <p class="section-intro">I am a student who is still learning, growing, and becoming more confident in my own abilities. I enjoy exploring technology and improving my knowledge through new experiences.</p>
+        </div>
+        <div class="info-card">
+          <h4>My personal outlook</h4>
+          <p>I believe that progress comes from patience, curiosity, and consistent effort. Every experience is an opportunity to learn something valuable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hobbies" class="reveal">
+      <span class="eyebrow">What I enjoy</span>
+      <h3 class="section-title">Hobbies &amp; Interests</h3>
+      <p class="section-intro">A few things that keep me curious and inspired.</p>
+      <div class="card-grid">
+        <article class="interest-card"><span class="number">01 / TECHNOLOGY</span><h4>Technology</h4><p>Exploring computers, digital tools, and the ways technology can solve everyday problems.</p></article>
+        <article class="interest-card"><span class="number">02 / READING</span><h4>Reading Stories</h4><p>Discovering stories on Wattpad and enjoying different characters, ideas, and perspectives.</p></article>
+        <article class="interest-card"><span class="number">03 / GAMING</span><h4>Online Games</h4><p>Playing games for entertainment, strategy, and moments of relaxation.</p></article>
+      </div>
+    </section>
+
+    <section id="reads" class="reveal">
+      <span class="eyebrow">Stories I have enjoyed</span>
+      <h3 class="section-title">My Wattpad Reads</h3>
+      <p class="section-intro">A small collection of stories I have read or want to feature.</p>
+      <div class="card-grid">
+        <article class="book-card"><span class="number">READ 01</span><h4>Over the Horizon</h4><p>Author: Ineryss</p></article>
+        <article class="book-card"><span class="number">READ 02</span><h4>Where Bruises Blossom</h4><p>Author: Ssereneia</p></article>
+        <article class="book-card"><span class="number">READ 03</span><h4>Breeze of Rivalry</h4><p>Author: Shi_nyyy_</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <span class="eyebrow">Say hello</span>
+      <h3 class="section-title">Contact</h3>
+      <p class="section-intro">Thank you for visiting my personal website. You can add your preferred contact details or social media links below.</p>
+      <div class="contact-links">
+        <!-- Replace the # values with your actual links. -->
+        <a href="mailto:your.email@example.com">Email</a>
+        <a href="#" target="_blank" rel="noopener">Facebook</a>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Mark Lester. Made with care.</footer>
+
+  <script>
+    // Loading screen
+    window.addEventListener("load", () => {
+      window.setTimeout(() => document.getElementById("loader").classList.add("hide"), 450);
+    });
+
+    // Dark mode: remember the visitor's choice on this device
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("mark-site-theme");
+    if (savedTheme === "dark") document.body.classList.add("dark");
+    updateThemeButton();
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("mark-site-theme", document.body.classList.contains("dark") ? "dark" : "light");
+      updateThemeButton();
+    });
+
+    function updateThemeButton() {
+      const isDark = document.body.classList.contains("dark");
+      themeToggle.textContent = isDark ? "☀" : "☾";
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+
+    // Typing animation
+    const phrases = ["Technology Enthusiast", "BSIT Student", "Lifelong Learner"];
+    const typedText = document.getElementById("typedText");
+    let phraseIndex = 0, letterIndex = 0, deleting = false;
+
+    function typeEffect() {
+      const current = phrases[phraseIndex];
+      typedText.textContent = current.substring(0, letterIndex);
+      if (!deleting && letterIndex < current.length) {
+        letterIndex++;
+        setTimeout(typeEffect, 95);
+      } else if (deleting && letterIndex > 0) {
+        letterIndex--;
+        setTimeout(typeEffect, 48);
+      } else {
+        deleting = !deleting;
+        if (!deleting) phraseIndex = (phraseIndex + 1) % phrases.length;
+        setTimeout(typeEffect, deleting ? 1200 : 350);
+      }
+    }
+    typeEffect();
+
+    // Reveal sections as they enter the viewport
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+
+    // Live local clock and date
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString([], {
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+      document.getElementById("date").textContent = now.toLocaleDateString([], {
+        weekday: "long", year: "numeric", month: "long", day: "numeric"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
